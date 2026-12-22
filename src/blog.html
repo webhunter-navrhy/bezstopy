@@ -4,8 +4,8 @@
 {% set popis = "Články o ochraně osobních dat, online reputaci a bezpečnosti na internetu připravujeme." %}
 {% set cesta = "blog/" %}
 {% block obsah %}
-{{ m.hlava('Blog','Píšeme o ochraně soukromí, reputaci a bezpečnosti na internetu. První články právě připravujeme.','','hlava-hola') }}
-<section class="svetla blok"><div class="obal dvojice"><h2>O&nbsp;čem si tu přečtete</h2>
+{{ m.hlava('Blog','Píšeme o ochraně soukromí, reputaci a bezpečnosti na internetu. První články právě připravujeme.','clanky.png','hlava-vpravo') }}
+<section class="blok"><div class="obal dvojice"><h2>O&nbsp;čem si tu přečtete</h2>
 <div>{% for b in data.blog %}<div class="rozbal"><h3>{{ b.nazev }}</h3><p>{{ b.veta }}</p></div>{% endfor %}</div>
 </div></section>
 {{ m.zaver() }}

@@ -5,7 +5,7 @@
 {% set cesta = "obchodni-podminky/" %}
 {% block obsah %}
 {{ m.hlava('Obchodní podmínky','','','hlava-hola') }}
-<section class="svetla blok"><div class="obal"><div class="proza">
+<section class="blok"><div class="obal"><div class="proza">
 {% for x in data.podminky %}<h2>{{ x.nadpis }}</h2>{% for o in x.obsah %}{% if o is string %}<p>{{ o }}</p>{% else %}<ul>{% for b in o %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
 {% endfor %}
 </div></div></section>

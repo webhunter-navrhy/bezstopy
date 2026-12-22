@@ -34,7 +34,7 @@
       {% for n in site.nav %}<li><a href="{{ n.href if n.href.startswith(('#','http','tel:','mailto:')) else url(n.href) }}"{% if cesta == n.href ~ '/' %} aria-current="page"{% endif %}>{{ n.text }}</a></li>
       {% endfor %}</ul>
       <div class="menu-kontakt">
-        <a class="tl tl-plne" href="{{ url('kontakt') }}">Konzultace zdarma</a>
+        <a class="tl tl-l" href="{{ url('kontakt') }}">Konzultace zdarma</a>
         <a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a>
         <a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
       </div>
@@ -67,6 +67,7 @@
     <a href="{{ url('ochrana-osobnich-udaju') }}">Ochrana osobních údajů</a>
     <a href="{{ url('zasady-cookies-eu') }}">Zásady cookies</a>
   </div>
+  <p class="obal paticka-foto">Obrázky na webu jsou ilustrační.</p>
 </footer>
 <script src="{{ asset('js/main.js') }}" defer></script>
 {% block skripty %}{% endblock %}

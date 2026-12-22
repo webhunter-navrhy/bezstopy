@@ -35,14 +35,8 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) prepni(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('otevrene')) { prepni(false); tl.focus(); } });
 
-  var v = document.querySelectorAll('.vysledek');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (zaz) {
-      zaz.forEach(function (z) { if (z.isIntersecting) { z.target.classList.add('cisto'); io.unobserve(z.target); } });
-    }, { rootMargin: '0px 0px -28% 0px', threshold: .5 });
-    v.forEach(function (x) { io.observe(x); });
-  } else v.forEach(function (x) { x.classList.add('cisto'); });
-
   var b = new URLSearchParams(location.search).get('balicek'), t = document.querySelector('[name=zprava]');
   if (b && t && !t.value) t.value = 'Mám zájem o: ' + b.slice(0, 40) + '\n';
 })();
+/* pro firmy: na mobilu seznamy sbalené, otevřený jen první v každé skupině */
+if(matchMedia('(max-width:899px)').matches)document.querySelectorAll('.rejstrik').forEach(r=>r.querySelectorAll('details.rozbal').forEach((d,i)=>{if(i)d.open=false}));

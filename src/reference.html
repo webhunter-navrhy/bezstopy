@@ -5,6 +5,6 @@
 {% set cesta = "reference/" %}
 {% block obsah %}
 {{ m.hlava('Důvěra klientů, která mluví za nás','Pomáháme jednotlivcům, firmám i veřejně známým osobnostem chránit jejich reputaci.','hero-d.png','hlava-postava') }}
-<section class="svetla blok"><div class="obal"><div class="ref-tri ref-vse">{% for r in data.reference %}{{ m.reference(r) }}{% endfor %}</div></div></section>
+<section class="blok"><div class="obal"><div class="ref-tri ref-vse">{% for r in data.reference %}{{ m.reference(r) }}{% endfor %}</div></div></section>
 {{ m.zaver() }}
 {% endblock %}

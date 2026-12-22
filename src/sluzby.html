@@ -4,9 +4,10 @@
 {% set popis = "Odstranění negativního obsahu, ochrana firem a managementu, ochrana soukromí, monitoring reputace a krizové situace." %}
 {% set cesta = "sluzby/" %}
 {% block obsah %}
-{{ m.hlava('Komplexní ochrana digitální reputace','Pomáháme jednotlivcům, firmám i managementu chránit jejich reputaci, soukromí a data v online prostředí. Diskrétně, efektivně a profesionálně.','otisk.png','hlava-prava') }}
-<section class="svetla blok"><div class="obal">
-{% for o in data.okruhy %}<article class="okruh"><h2>{{ o.nazev }}</h2><p>{{ o.veta }}</p><ul role="list">{% for b in o.body %}<li>{{ b }}</li>{% endfor %}</ul></article>
-{% endfor %}</div></section>
+{{ m.hlava('Komplexní ochrana digitální reputace','Pomáháme jednotlivcům, firmám i managementu chránit jejich reputaci, soukromí a data v online prostředí. Diskrétně, efektivně a profesionálně.','google.png','hlava-vpravo') }}
+{% set ob = ['clanky.png','firma.png','otisk.png','dav.png',''] %}{% set kot = ['obsah','firmy','soukromi','monitoring','krize'] %}
+<section class="okruhy">
+{% for o in data.okruhy %}<article class="okruh" id="{{ kot[loop.index0] }}">{% if ob[loop.index0] %}<div class="okruh-obr">{{ img(ob[loop.index0], '', sizes='(min-width:900px) 55vw, 100vw') }}</div>{% else %}<div class="okruh-obr okruh-24"><p class="krize-velke">Do 24<br>hodin</p></div>{% endif %}<div class="okruh-text"><h2>{{ o.nazev }}</h2><p>{{ o.veta }}</p><ul>{% for b in o.body %}<li>{{ b }}</li>{% endfor %}</ul></div></article>
+{% endfor %}</section>
 {{ m.zaver() }}
 {% endblock %}

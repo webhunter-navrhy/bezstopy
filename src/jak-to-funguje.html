@@ -5,8 +5,8 @@
 {% set cesta = "jak-to-funguje/" %}
 {% block head %}{{ m.faqld(data.faq) }}{% endblock %}
 {% block obsah %}
-{{ m.hlava('Šest kroků k&nbsp;čisté reputaci','Jednoduchý proces ve 6 krocích k vaší čisté online reputaci.','','hlava-hola') }}
+{{ m.hlava('Šest kroků k&nbsp;čisté reputaci','Jednoduchý proces ve 6 krocích k vaší čisté online reputaci.','hlava-d.png') }}
 <section class="postup postup-sam">{{ m.kroky(data.kroky) }}</section>
-<section class="svetla blok"><div class="obal faq-in"><h2>Časté dotazy</h2>{{ m.dotazy(data.faq) }}</div></section>
+<section class="blok"><div class="obal faq-in"><h2>Časté dotazy</h2>{{ m.dotazy(data.faq) }}</div></section>
 {{ m.zaver() }}
 {% endblock %}

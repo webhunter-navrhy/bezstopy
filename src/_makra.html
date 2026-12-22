@@ -4,7 +4,6 @@
   <div class="obal hlava-in"><h1>{{ nadpis|safe }}</h1>{% if text %}<p class="uvod">{{ text }}</p>{% endif %}</div>
 </section>
 {% endmacro %}
-{% macro ramecek(cls='') %}<span class="ramecek {{ cls }}" aria-hidden="true"><i></i></span>{% endmacro %}
 {% macro reference(r) %}
 <figure class="ref">
   <blockquote><p>{{ r.text }}</p></blockquote>
@@ -12,39 +11,31 @@
 </figure>
 {% endmacro %}
 {% macro kroky(k) %}
-<div class="kroky">
-  <div class="kroky-pas" aria-hidden="true">{{ img('faze.png', '', sizes='100vw') }}</div>
-  <ol role="list">
-  {% for x in k %}<li><span class="krok-foto" style="--i:{{ [14,29,44,59,73,89][loop.index0] }};background-image:url({{ img_url('faze.png',1280) }})" aria-hidden="true"></span><div><h3>{{ x.nazev }}</h3><p>{{ x.veta }}</p></div></li>
-  {% endfor %}</ol>
+<div class="kroky" tabindex="0" role="region" aria-label="Šest kroků, posouvá se do strany">
+  <div class="kroky-in">
+    {{ img('faze.png', '', sizes='(min-width:900px) 100vw, 1180px') }}
+    <ol role="list">
+    {% for x in k %}<li><h3>{{ x.nazev }}</h3><p>{{ x.veta }}</p></li>
+    {% endfor %}</ol>
+  </div>
 </div>
 {% endmacro %}
-{% macro cenik(b) %}
-<div class="cenik">
-{% for x in b.hlavni %}<article class="tarif{% if x.top %} tarif-top{% endif %}">
-  <h3>{{ x.nazev }}{% if x.top %} <span class="stitek">Nejoblíbenější</span>{% endif %}</h3>
-  <p class="cena">{{ x.cena }}</p>
-  <p class="tarif-veta">{{ x.veta }}</p>
-  <ul role="list">{% for p in x.body %}<li>{{ p|replace('/NRKI, BRKI, SOLUS aj./','(NRKI, BRKI, SOLUS aj.)') }}</li>{% endfor %}</ul>
-  <a class="tl {{ 'tl-plne' if x.top else 'tl-obrys' }}" href="{{ url('kontakt') }}?balicek={{ x.nazev|urlencode }}">Vybrat balíček</a>
-</article>{% endfor %}
-</div>
-<div class="cenik-2">
-  <article class="hlidani">
-    {{ img('dav.png', 'Noční náměstí shora, v davu svítí jediná postava', sizes='(min-width:900px) 66vw, 100vw') }}
-    {{ ramecek('ramecek-dav') }}
-    <div class="hlidani-text">
-      <h3>{{ b.monitoring.nazev }}</h3><p class="cena">{{ b.monitoring.cena|replace(' / měsíc',' <small>/ měsíc</small>')|safe }}</p>
-      <ul role="list">{% for p in b.monitoring.body %}<li>{{ p }}</li>{% endfor %}</ul>
-      <a class="tl tl-plne" href="{{ url('kontakt') }}?balicek=Monitoring">Chci monitoring</a>
-    </div>
-  </article>
-  <article class="tarif audit">
-    <h3>{{ b.audit.nazev }}</h3><p class="cena">{{ b.audit.cena }}</p>
-    <p class="tarif-veta">{{ b.audit.veta }}</p>
-    <ul role="list">{% for p in b.audit.body %}<li>{{ p }}</li>{% endfor %}</ul>
-    <a class="tl tl-obrys" href="{{ url('kontakt') }}?balicek=Firemn%C3%AD%20audit">Poptat audit</a>
-  </article>
+{% macro pas(x, balicek, tlacitko, cele, cls='') %}
+<article class="pas {{ cls }}">
+  <div class="obal pas-in">
+    <h3>{{ x.nazev }}{% if x.top is defined and x.top %} <span class="stitek">Nejoblíbenější</span>{% endif %}</h3>
+    <p class="cena">{{ x.cena|replace(' / měsíc',' <small>/ měsíc</small>')|safe }}</p>
+    {% if x.veta is defined and x.veta %}<p class="pas-veta">{{ x.veta }}</p>{% else %}<p class="pas-veta">{{ x.body[0] }}</p>{% endif %}
+    <a class="tl {{ 'tl-l' if x.top is defined and x.top else 'tl-o' }}" href="{{ url('kontakt') }}?balicek={{ balicek|urlencode }}">{{ tlacitko }}</a>
+    {% if cele %}<ul>{% for p in (x.body if x.veta is defined and x.veta else x.body[1:]) %}<li>{{ p|replace('/NRKI, BRKI, SOLUS aj./','(NRKI, BRKI, SOLUS aj.)') }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+{% macro pasy(b, cele=false) %}
+<div class="pasy{% if cele %} pasy-cele{% endif %}">
+{% for x in b.hlavni %}{{ pas(x, x.nazev, 'Vybrat balíček', cele, 'pas-top' if x.top is defined and x.top else '') }}{% endfor %}
+{{ pas(b.monitoring, 'Monitoring', 'Chci monitoring', cele, 'pas-maly') }}
+{{ pas(b.audit, 'Firemní audit', 'Poptat audit', cele, 'pas-maly') }}
 </div>
 {% endmacro %}
 {% macro dotazy(f) %}
@@ -52,11 +43,11 @@
 {% endmacro %}
 {% macro faqld(f) %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for x in f %}{"@type":"Question","name":{{ x.q|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ x.a|tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>{% endmacro %}
 {% macro zaver() %}
-<section class="zaver">
+<section class="zaver"><div class="zaver-obr"><picture><source media="(min-width:900px)" srcset="{{ img_url('konec-d.png',1920) }}">{{ img('konec-m.png', '', sizes='100vw') }}</picture></div>
   <div class="obal zaver-in">
     <h2>První konzultace je zdarma</h2>
     <div><p>Probereme vaši situaci a navrhneme nejlepší řešení. Nezávazně a naprosto diskrétně.</p>
-    <div class="tlacitka"><a class="tl tl-bile" href="{{ url('kontakt') }}">Nezávazná konzultace</a><a class="tl tl-obrys-svetly" href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a></div></div>
+    <div class="tlacitka"><a class="tl tl-l" href="{{ url('kontakt') }}">Nezávazná konzultace</a><a class="tl tl-o" href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a></div></div>
   </div>
 </section>
 {% endmacro %}
