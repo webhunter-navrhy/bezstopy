@@ -1,0 +1,10 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "Ceník a balíčky – Bezstopy.cz" %}
+{% set popis = "Transparentní ceník ochrany online reputace. Balíčky od 6 000 Kč, monitoring za 2 990 Kč měsíčně, firemní audit." %}
+{% set cesta = "balicky/" %}
+{% block obsah %}
+{{ m.hlava('Transparentní ceník','Vyberte si balíček, který nejlépe odpovídá vašim potřebám. První konzultace je vždy nezávazná a zdarma.','','hlava-hola') }}
+<section class="ceny ceny-sam"><div class="obal">{{ m.cenik(data.balicky) }}</div></section>
+{{ m.zaver() }}
+{% endblock %}

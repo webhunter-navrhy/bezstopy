@@ -1,0 +1,65 @@
+{
+ "slug": "bezstopy",
+ "nazev": "BezStopy",
+ "url": "https://webhunter-navrhy.github.io/bezstopy/",
+ "base": "/bezstopy/",
+ "lang": "cs",
+ "popis": "Odstraňujeme negativní obsah z internetu, potlačujeme nežádoucí výsledky ve vyhledávání a dlouhodobě chráníme vaši online reputaci. První konzultace zdarma.",
+ "navrh": true,
+ "domena": "bezstopy.cz",
+ "og_image": "og.png",
+ "logo": "logo.webp",
+ "theme_color": "#020E1F",
+ "typ": "ProfessionalService",
+ "ico": "24628832",
+ "kontakt": {
+  "email": "info@bezstopy.cz",
+  "telefon": "+420 226 226 342",
+  "adresa": {
+   "ulice": "Masarykova č.p. 47",
+   "psc": "270 54",
+   "mesto": "Řevničov",
+   "zeme": "CZ"
+  }
+ },
+ "oteviraci_doba": [
+  "Mo-Fr 09:00-16:00"
+ ],
+ "sameas": [],
+ "cenove_rozpeti": "",
+ "formular": {
+  "endpoint": "",
+  "demo": true,
+  "predmet": "Poptávka z webu bezstopy.cz"
+ },
+ "nav": [
+  {
+   "text": "Služby",
+   "href": "sluzby"
+  },
+  {
+   "text": "Jak to funguje",
+   "href": "jak-to-funguje"
+  },
+  {
+   "text": "Balíčky",
+   "href": "balicky"
+  },
+  {
+   "text": "Pro firmy",
+   "href": "pro-firmy"
+  },
+  {
+   "text": "Reference",
+   "href": "reference"
+  },
+  {
+   "text": "O nás",
+   "href": "o-nas"
+  },
+  {
+   "text": "Kontakt",
+   "href": "kontakt"
+  }
+ ]
+}

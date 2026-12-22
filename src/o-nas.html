@@ -1,0 +1,13 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "O nás – Bezstopy.cz" %}
+{% set popis = "Bezstopy.cz je česká rodinná společnost zaměřená na ochranu digitální identity a správu online reputace." %}
+{% set cesta = "o-nas/" %}
+{% block obsah %}
+{{ m.hlava('Rodinná firma, která chrání vaše jméno','Bezstopy.cz je česká rodinná společnost specializující se na ochranu digitální identity, odstranění negativních informací a bezpečnost online prostředí.','dav.png') }}
+<section class="svetla blok"><div class="obal dvojice">
+<div class="onas-pribeh">{% for t in data.onas.text %}<p>{{ t }}</p>{% endfor %}</div>
+<div>{% for h in data.onas.hodnoty %}<div class="rozbal"><h3>{{ h.nazev }}</h3><p>{{ h.veta }}</p></div>{% endfor %}</div>
+</div></section>
+{{ m.zaver() }}
+{% endblock %}

@@ -1,0 +1,3 @@
+hero-m, hero-d, faze, otisk, firma, dav: vygenerováno v Gemini 22. 12. 2026 (bez skutečných osob, bez textu)
+ref-1 až ref-6: portréty z bezstopy.cz/reference (dodal klient na svůj web)
+logo.webp, favicon.png: bezstopy.cz

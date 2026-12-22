@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ titulek or site.nazev }}</title>
+<meta name="description" content="{{ popis or site.popis }}">
+{% if site.navrh or noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta name="theme-color" content="{{ site.theme_color }}">
+<link rel="canonical" href="{{ site.url }}{{ cesta or '' }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="{{ titulek or site.nazev }}">
+<meta property="og:description" content="{{ popis or site.popis }}">
+<meta property="og:url" content="{{ site.url }}{{ cesta or '' }}">
+<meta property="og:image" content="{{ og_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" type="image/png" href="{{ base }}favicon.png">
+<link rel="preload" href="{{ base }}fonts/panchang-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+{% block head %}{% endblock %}
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="hlavicka">
+  <div class="hlavicka-in">
+    <a class="logo" href="{{ base }}"><img src="{{ base }}{{ site.logo }}" alt="Bezstopy.cz – online reputace a ochrana soukromí" width="903" height="288"></a>
+    <nav class="menu" id="menu" aria-label="Hlavní menu">
+      <ul role="list">
+      {% for n in site.nav %}<li><a href="{{ n.href if n.href.startswith(('#','http','tel:','mailto:')) else url(n.href) }}"{% if cesta == n.href ~ '/' %} aria-current="page"{% endif %}>{{ n.text }}</a></li>
+      {% endfor %}</ul>
+      <div class="menu-kontakt">
+        <a class="tl tl-plne" href="{{ url('kontakt') }}">Konzultace zdarma</a>
+        <a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a>
+        <a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+      </div>
+    </nav>
+    <a class="hl-tel" href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a>
+    <button class="menu-tl" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-tl-text">Menu</span><span class="menu-tl-cara" aria-hidden="true"></span></button>
+  </div>
+</header>
+<main id="obsah">
+{% block obsah %}{% endblock %}
+</main>
+<footer class="paticka">
+  <div class="obal paticka-in">
+    <div class="paticka-znacka">
+      <img src="{{ base }}{{ site.logo }}" alt="Bezstopy.cz" width="903" height="288" loading="lazy">
+      <p>Reputační ochrana a digitální bezpečnost</p>
+    </div>
+    <nav aria-label="Stránky"><ul role="list">
+      {% for n in site.nav %}<li><a href="{{ url(n.href) }}">{{ n.text }}</a></li>
+      {% endfor %}<li><a href="{{ url('blog') }}">Blog</a></li></ul></nav>
+    <address>
+      <a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a>
+      <a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>
+      <span>Po–Pá 9:00–16:00</span>
+      <span>BezStopy s.r.o., IČO {{ site.ico }}<br>{{ site.kontakt.adresa.ulice }}, {{ site.kontakt.adresa.psc }} {{ site.kontakt.adresa.mesto }}</span>
+    </address>
+  </div>
+  <div class="obal paticka-pravni">
+    <a href="{{ url('obchodni-podminky') }}">Obchodní podmínky</a>
+    <a href="{{ url('ochrana-osobnich-udaju') }}">Ochrana osobních údajů</a>
+    <a href="{{ url('zasady-cookies-eu') }}">Zásady cookies</a>
+  </div>
+</footer>
+<script src="{{ asset('js/main.js') }}" defer></script>
+{% block skripty %}{% endblock %}
+</body>
+</html>

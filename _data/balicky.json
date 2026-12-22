@@ -1,0 +1,70 @@
+{
+ "hlavni": [
+  {
+   "nazev": "Základ",
+   "cena": "6 000 Kč",
+   "veta": "Základní kontrola a analýza vaší situace.",
+   "body": [
+    "Kontrola registrů dlužníků /NRKI, BRKI, SOLUS aj./",
+    "Kontrola insolvenčních záznamů",
+    "Kontrola exekučních záznamů",
+    "Základní analýza online reputace",
+    "Návrh řešení a doporučení"
+   ],
+   "top": false
+  },
+  {
+   "nazev": "Professional",
+   "cena": "15 000 Kč",
+   "veta": "Komplexní řešení negativních záznamů a komunikace s registry.",
+   "body": [
+    "Výmaz z registrů dlužníků",
+    "Komunikace s registry a provozovateli",
+    "Řešení negativních záznamů včetně exekucí a insolvencí",
+    "Odstranění problematických informací",
+    "Pravidelné reporty o průběhu",
+    "Prioritní zpracování",
+    "Podpora a konzultace"
+   ],
+   "top": true
+  },
+  {
+   "nazev": "Premium",
+   "cena": "od 35 000 Kč",
+   "veta": "Maximální ochrana vaší pověsti a online identity.",
+   "body": [
+    "Komplexní řešení více záznamů a registrů",
+    "Individuální řešení reputačních problémů a negativního obsahu",
+    "SEO vytlačení a ochrana reputace",
+    "Dlouhodobá ochrana online reputace",
+    "Prioritní podpora a osobní account manager",
+    "Individuální strategie na míru"
+   ],
+   "top": false
+  }
+ ],
+ "audit": {
+  "nazev": "Firemní audit",
+  "cena": "Individuální cena",
+  "veta": "Komplexní audit a ochrana reputace vaší firmy.",
+  "body": [
+   "Audit online reputace společnosti",
+   "Audit digitální stopy firmy",
+   "Kontrola veřejných registrů",
+   "Identifikace reputačních rizik",
+   "Návrh konkrétních opatření",
+   "Monitoring zmínek a registrů",
+   "Dlouhodobá ochrana značky a dobrého jména"
+  ]
+ },
+ "monitoring": {
+  "nazev": "Monitoring a ochrana reputace",
+  "cena": "2 990 Kč / měsíc",
+  "body": [
+   "Průběžná měsíční kontrola registrů",
+   "Monitoring online reputace a zmínek",
+   "Upozornění na nové záznamy a rizika",
+   "Měsíční report a doporučení"
+  ]
+ }
+}

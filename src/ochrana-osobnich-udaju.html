@@ -1,0 +1,13 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "Ochrana osobních údajů – Bezstopy.cz" %}
+{% set popis = "Ochrana osobních údajů ve společnosti BezStopy s.r.o." %}
+{% set cesta = "ochrana-osobnich-udaju/" %}
+{% block obsah %}
+{{ m.hlava('Ochrana osobních údajů','','','hlava-hola') }}
+<section class="svetla blok"><div class="obal"><div class="proza">
+<h2>Správce</h2><p>BezStopy s.r.o., Masarykova č.p. 47, 270 54 Řevničov, IČO 24628832, zapsaná u Městského soudu v Praze, sp. zn. C 444437.</p>
+<h2>Kontakt</h2><p><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>, <a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a></p>
+<h2>Plné znění</h2><p>Zásady ochrany osobních údajů převezmeme beze změny ze současného webu bezstopy.cz při spuštění.</p>
+</div></div></section>
+{% endblock %}

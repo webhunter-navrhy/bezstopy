@@ -1,0 +1,38 @@
+[
+ {
+  "nazev": "Odstranění článků",
+  "stopa": "Negativní článek o vás",
+  "stav": "Odstraněno",
+  "veta": "Odstraňujeme negativní články, příspěvky a diskuze z webů, médií a online platforem."
+ },
+ {
+  "nazev": "Ochrana osobních údajů",
+  "stopa": "Vaše adresa a telefon veřejně",
+  "stav": "Vymazáno",
+  "veta": "Pomáháme s výmazem osobních údajů z internetu, blogů, fór a veřejných databází."
+ },
+ {
+  "nazev": "Správa výsledků Google",
+  "stopa": "Nežádoucí výsledek na první straně",
+  "stav": "Potlačeno",
+  "veta": "Potlačujeme nežádoucí výsledky ve vyhledávání a zlepšujeme vaši online viditelnost."
+ },
+ {
+  "nazev": "Výmaz z registrů",
+  "stopa": "Starý záznam v registru",
+  "stav": "Vymazáno",
+  "veta": "Pomáháme s odstraněním z veřejných registrů, databází a archivovaných systémů."
+ },
+ {
+  "nazev": "Sociální sítě",
+  "stopa": "Škodlivý příspěvek a komentáře",
+  "stav": "Odstraněno",
+  "veta": "Odstraňujeme škodlivý obsah, komentáře a příspěvky na sociálních sítích a fórech."
+ },
+ {
+  "nazev": "Monitoring reputace",
+  "stopa": "Nová zmínka o vás",
+  "stav": "Pod kontrolou",
+  "veta": "Sledujeme internet a včas vás upozorníme na hrozby a rizika pro vaši reputaci."
+ }
+]

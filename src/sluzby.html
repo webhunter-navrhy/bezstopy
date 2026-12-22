@@ -1,0 +1,12 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "Služby – Bezstopy.cz" %}
+{% set popis = "Odstranění negativního obsahu, ochrana firem a managementu, ochrana soukromí, monitoring reputace a krizové situace." %}
+{% set cesta = "sluzby/" %}
+{% block obsah %}
+{{ m.hlava('Komplexní ochrana digitální reputace','Pomáháme jednotlivcům, firmám i managementu chránit jejich reputaci, soukromí a data v online prostředí. Diskrétně, efektivně a profesionálně.','otisk.png','hlava-prava') }}
+<section class="svetla blok"><div class="obal">
+{% for o in data.okruhy %}<article class="okruh"><h2>{{ o.nazev }}</h2><p>{{ o.veta }}</p><ul role="list">{% for b in o.body %}<li>{{ b }}</li>{% endfor %}</ul></article>
+{% endfor %}</div></section>
+{{ m.zaver() }}
+{% endblock %}

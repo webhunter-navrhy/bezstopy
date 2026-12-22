@@ -1,0 +1,14 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "Pro firmy – Bezstopy.cz" %}
+{% set popis = "Ochrana značky, managementu a důvěryhodnosti firem i ochrana jména a soukromí jednotlivců." %}
+{% set cesta = "pro-firmy/" %}
+{% block obsah %}
+{{ m.hlava('Pro firmy a&nbsp;podnikatele','Pomáháme jednotlivcům, firmám i managementu chránit jejich jméno, značku a důvěryhodnost v online prostředí.','firma.png') }}
+{% for klic,nadpis,veta in [('firmy','Firmy a&nbsp;management','Ochrana značky, managementu a důvěryhodnosti'),('jednotlivci','Jednotlivci','Ochrana jména, soukromí a osobní reputace')] %}
+<section class="svetla blok{% if not loop.first %} blok-dalsi{% endif %}"><div class="obal">
+<div class="nadpis-radek"><h2>{{ nadpis|safe }}</h2><p>{{ veta }}</p></div>
+<div class="rejstrik">{% for x in data.firmy[klic] %}<article class="rozbal"><h3>{{ x.nazev }}</h3><p>{{ x.podtitul }}</p><ul>{% for b in x.body %}<li>{{ b }}</li>{% endfor %}</ul></article>{% endfor %}</div>
+</div></section>{% endfor %}
+{{ m.zaver() }}
+{% endblock %}

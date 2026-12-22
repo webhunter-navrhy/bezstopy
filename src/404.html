@@ -1,0 +1,8 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = 'Stránka nenalezena – ' ~ site.nazev %}
+{% set noindex = true %}
+{% block obsah %}
+<section class="hlava hlava-404 hlava-postava"><div class="hlava-obraz">{{ img('hero-d.png','',sizes='100vw') }}</div>
+<div class="obal hlava-in"><h1>Tahle stránka zmizela beze stopy</h1><p class="uvod">Adresa neexistuje, nebo se změnila.</p><p><a class="tl tl-plne" href="{{ url('') }}">Zpět na úvod</a></p></div></section>
+{% endblock %}

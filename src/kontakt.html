@@ -1,0 +1,15 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "Kontakt – Bezstopy.cz" %}
+{% set popis = "Nezávazná konzultace zdarma. Zavolejte na +420 226 226 342 nebo napište na info@bezstopy.cz." %}
+{% set cesta = "kontakt/" %}
+{% block obsah %}
+<section class="kontakt kontakt-sam"><div class="obal kontakt-in">
+<div class="kontakt-text"><h1>Napište nám kdykoliv</h1>
+<p class="uvod">První konzultace je vždy nezávazná a zdarma. Probereme vaši situaci a navrhneme nejlepší řešení.</p>
+<p class="kontakt-velky"><a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+<p>Po–Pá 9:00–16:00</p>
+<p class="firma-udaje"><strong>BezStopy s.r.o.</strong><br>Masarykova č.p. 47, 270 54 Řevničov<br>IČO 24628832, nejsme plátci DPH<br>Městský soud v Praze, sp. zn. C 444437</p></div>
+{% include "_formular.html" %}
+</div></section>
+{% endblock %}

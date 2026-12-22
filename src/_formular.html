@@ -1,0 +1,13 @@
+<form class="formular" method="post" {% if site.formular.endpoint and not site.formular.demo %}action="{{ site.formular.endpoint }}"{% endif %} data-endpoint="{{ site.formular.endpoint }}" data-demo="{{ 1 if site.formular.demo or not site.formular.endpoint else 0 }}">
+  <label class="pole">Jméno a příjmení<input name="jmeno" autocomplete="name" required></label>
+  <label class="pole">Váš e-mail<input name="email" type="email" autocomplete="email" required></label>
+  <label class="pole">Telefonní číslo<input name="telefon" type="tel" autocomplete="tel"></label>
+  <label class="pole">Jsem<select name="jsem">{% for o in ['Soukromá osoba','Podnikatel / OSVČ','Firma nebo značka','Management / vedení společnosti','Veřejně známá osoba','Právní zástupce','Jiné'] %}<option>{{ o }}</option>{% endfor %}</select></label>
+  <label class="pole pole-cele">Zajímá mě<select name="zajem">{% for o in ['Odstranění článků','Ochrana osobních údajů','Správa výsledků Google','Výmaz z registrů','Sociální sítě','Monitoring reputace','Potlačení negativního obsahu','Krizová komunikace','Jiné'] %}<option>{{ o }}</option>{% endfor %}</select></label>
+  <label class="pole pole-cele">Popište svou poptávku<textarea name="zprava" rows="4" required></textarea></label>
+  <label class="souhlas pole-cele"><input type="checkbox" name="souhlas" required><span>Souhlasím se <a href="{{ url('ochrana-osobnich-udaju') }}">zpracováním osobních údajů</a></span></label>
+  <div class="past" aria-hidden="true"><label>Nevyplňovat <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <input type="hidden" name="_subject" value="{{ site.formular.predmet }}">
+  <button class="tl tl-plne" type="submit">Odeslat poptávku</button>
+  <p class="formular-stav" role="status" aria-live="polite"></p>
+</form>

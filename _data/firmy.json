@@ -1,0 +1,195 @@
+{
+ "firmy": [
+  {
+   "nazev": "Firemní reputace",
+   "podtitul": "Ochrana pověsti vaší společnosti",
+   "body": [
+    "Zlepšujeme vnímání vaší značky",
+    "Posilujeme důvěryhodnost značky",
+    "Budujeme pozitivní online obraz firmy"
+   ]
+  },
+  {
+   "nazev": "Monitoring reputace",
+   "podtitul": "Monitoring zmínek na internetu",
+   "body": [
+    "Monitoring sociálních sítí",
+    "Monitoring webů a diskuzí",
+    "Včasné upozornění na reputační rizika"
+   ]
+  },
+  {
+   "nazev": "Krizové situace",
+   "podtitul": "Řešení krizové online komunikace",
+   "body": [
+    "Negativní články a útoky",
+    "Poškození pověsti firmy",
+    "Okamžitá reakce a řešení"
+   ]
+  },
+  {
+   "nazev": "Ochrana managementu",
+   "podtitul": "Ochrana vedení a klíčových osob",
+   "body": [
+    "Ochrana jména a pověsti",
+    "Prevence reputačních rizik",
+    "Diskrétní ochrana osobností"
+   ]
+  },
+  {
+   "nazev": "Online podvody a zneužití identity",
+   "podtitul": "Pomáháme řešit podvodný online obsah",
+   "body": [
+    "Falešné profily a stránky",
+    "Falešné faktury a dokumenty",
+    "Zneužití identity a značky"
+   ]
+  },
+  {
+   "nazev": "Negativní obsah",
+   "podtitul": "Odstraňujeme a potlačujeme negativní obsah",
+   "body": [
+    "Negativní články a diskuze",
+    "Nepravdivé a zavádějící informace",
+    "SEO a pozitivní obsah"
+   ]
+  },
+  {
+   "nazev": "Falešné recenze a poškozování značky",
+   "podtitul": "Řešíme nepravdivé recenze a útoky",
+   "body": [
+    "Falešné a manipulativní recenze",
+    "Poškozování značky konkurencí",
+    "Případové analýzy a řešení"
+   ]
+  },
+  {
+   "nazev": "Právní podpora a spolupráce",
+   "podtitul": "Spolupracujeme s právníky a GDPR specialisty",
+   "body": [
+    "Konzultace v oblasti GDPR",
+    "Spolupráce při odstraňování obsahu",
+    "Podpora při podání oznámení"
+   ]
+  },
+  {
+   "nazev": "Dlouhodobá strategie",
+   "podtitul": "Budujeme dlouhodobou ochranu reputace",
+   "body": [
+    "Individuální reputační strategie",
+    "Pravidelné analýzy a reporting",
+    "Stabilní ochrana vaší značky"
+   ]
+  },
+  {
+   "nazev": "Komunikace a PR podpora",
+   "podtitul": "Řídíme komunikaci v citlivých situacích",
+   "body": [
+    "Krizová komunikace",
+    "PR strategie a komunikace",
+    "Ochrana důvěry a transparentnost"
+   ]
+  },
+  {
+   "nazev": "Digitální stopa",
+   "podtitul": "Redukujeme a optimalizujeme digitální stopu",
+   "body": [
+    "Analýza digitální stopy",
+    "Odstranění citlivých informací",
+    "Optimalizace online přítomnosti"
+   ]
+  },
+  {
+   "nazev": "Firemní due diligence",
+   "podtitul": "Prověřujeme online rizika při obchodních vztazích",
+   "body": [
+    "Prověření partnerů a dodavatelů",
+    "Analýza rizik online reputace",
+    "Podpora při obchodních rozhodnutích"
+   ]
+  }
+ ],
+ "jednotlivci": [
+  {
+   "nazev": "Ochrana osobní reputace",
+   "podtitul": "Chráníme vaše jméno a pověst",
+   "body": [
+    "Negativní články a informace",
+    "Poškozující obsah o vás",
+    "Potlačení negativních výsledků"
+   ]
+  },
+  {
+   "nazev": "Ochrana soukromí",
+   "podtitul": "Chráníme vaše osobní údaje",
+   "body": [
+    "Odstraňování citlivých informací",
+    "Ochrana adres, telefonů a e-mailů",
+    "Redukce digitální stopy"
+   ]
+  },
+  {
+   "nazev": "Online podvody a zneužití identity",
+   "podtitul": "Pomáháme při podvodech a zneužití",
+   "body": [
+    "Falešné profily a účty",
+    "Zneužití identity a dokumentů",
+    "Podvodné informace o vás"
+   ]
+  },
+  {
+   "nazev": "Falešné obvinění a poškozování jména",
+   "podtitul": "Řešíme nepravdivé útoky a pomluvy",
+   "body": [
+    "Nepravdivé informace a obvinění",
+    "Diskuze a pomluvy online",
+    "Ochrana dobré pověsti"
+   ]
+  },
+  {
+   "nazev": "Monitoring vašeho jména",
+   "podtitul": "Sledujeme internet za vás",
+   "body": [
+    "Monitoring zmínek o vás",
+    "Monitoring sociálních sítí",
+    "Upozornění na nové hrozby"
+   ]
+  },
+  {
+   "nazev": "Odstranění negativního obsahu",
+   "podtitul": "Redukujeme dlouhodobé poškození reputace",
+   "body": [
+    "Negativní články a diskuze",
+    "Nepravdivé a zavádějící informace",
+    "Potlačení výsledků ve vyhledávání"
+   ]
+  },
+  {
+   "nazev": "Digitální stopa",
+   "podtitul": "Pomáháme minimalizovat vaši stopu",
+   "body": [
+    "Analýza digitální stopy",
+    "Odstranění nepotřebných dat",
+    "Ochrana osobních informací"
+   ]
+  },
+  {
+   "nazev": "Sociální sítě a profily",
+   "podtitul": "Řešíme problematický obsah a účty",
+   "body": [
+    "Falešné profily o vás",
+    "Nevhodný obsah a příspěvky",
+    "Nahlášení a odstranění obsahu"
+   ]
+  },
+  {
+   "nazev": "Kontrola úniků dat",
+   "podtitul": "Hlídáme vaše data a úniky",
+   "body": [
+    "Kontrola úniků osobních dat",
+    "Dark web monitoring",
+    "Ochrana před zneužitím"
+   ]
+  }
+ ]
+}

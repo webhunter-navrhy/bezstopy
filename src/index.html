@@ -1,0 +1,131 @@
+{% extends "_base.html" %}
+{% import "_makra.html" as m with context %}
+{% set titulek = "Bezstopy.cz – vymažeme, co tam nemá být" %}
+{% block head %}{{ m.faqld(data.faq) }}{% endblock %}
+{% block obsah %}
+<section class="hero" id="hero">
+  <div class="scena">
+    <picture>
+      <source media="(min-width:900px)" srcset="{{ img_url('hero-d.png',1280) }} 1280w, {{ img_url('hero-d.png',1920) }} 1920w" sizes="100vw">
+      <img id="hero-foto" src="{{ img_url('hero-m.png',1280) }}" alt="Kráčející postava ze světla, za kterou zůstává svítící stopa" width="756" height="1344" fetchpriority="high">
+    </picture>
+    <canvas aria-hidden="true" data-m="{{ base }}cisto-m.webp" data-d="{{ base }}cisto-d.webp"></canvas>
+    <div class="hud">
+      <svg class="cary cary-m" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="52,51 40,51 34,57"/></svg>
+      <svg class="cary cary-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="70.2,28.5 76,28.5 79,24"/><polyline points="69,43 62,43 57.5,73"/></svg>
+      {{ m.ramecek('ramecek-hlava') }}
+      {{ m.ramecek('ramecek-hrud') }}
+      <div class="karta karta-a">
+        <p class="karta-nadpis">Přehled reputace <span>Ukázka</span></p>
+        <dl><div><dt>Negativní článek</dt><dd>Odstraněno</dd></div><div><dt>Diskuzní příspěvek</dt><dd>Potlačeno</dd></div><div><dt>Zavádějící informace</dt><dd>Vyřešeno</dd></div></dl>
+      </div>
+      <p class="karta karta-b"><b>Reputace pod kontrolou</b><span>Přejeďte po postavě <br>a její stopa zmizí</span></p>
+    </div>
+  </div>
+  <div class="obal hero-in">
+    <h1>Vymažeme, <br>co tam <br>nemá být</h1>
+    <div class="hero-text">
+      <p>Odstraňujeme negativní obsah, potlačujeme nežádoucí výsledky a dlouhodobě chráníme vaši online reputaci.</p>
+      <div class="tlacitka"><a class="tl tl-plne" href="{{ url('kontakt') }}">Konzultace zdarma</a><a class="tl tl-obrys-svetly" href="{{ url('jak-to-funguje') }}">Jak to funguje</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sluzby">
+  <div class="obal sluzby-in">
+    <div class="sluzby-uvod">
+      <h2>Co pro vás děláme</h2>
+      <p>Chráníme reputaci jednotlivců, firem a managementu v digitálním prostředí.</p>
+      <a class="odkaz" href="{{ url('sluzby') }}">Všechny služby</a>
+      <div class="sluzby-akce"><p>Nevíte, co z&nbsp;toho potřebujete? Projdeme to s&nbsp;vámi na konzultaci zdarma.</p>
+        <a class="tl tl-obrys" href="#kontakt">Konzultace zdarma</a></div>
+    </div>
+    <div class="hledani">
+      <p class="hledani-pole"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>vaše jméno</span><small>Ukázka</small></p>
+      <ul role="list" class="vysledky">
+      {% for s in data.sluzby %}<li class="vysledek"><div class="vysledek-in"><h3>{{ s.nazev }}</h3><p>{{ s.veta }}</p><span class="stav">{{ s.stav }}</span></div>
+        <div class="stopa" aria-hidden="true"><span>{{ s.stopa }}</span><i></i><i></i></div></li>
+      {% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="postup">
+  <div class="obal"><h2>Šest kroků k&nbsp;čisté reputaci</h2></div>
+  {{ m.kroky(data.kroky) }}
+</section>
+
+<section class="ceny">
+  <div class="obal">
+    <div class="nadpis-radek"><h2>Transparentní ceník</h2><p>Vyberte si balíček, který nejlépe odpovídá vašim potřebám.</p></div>
+    {{ m.cenik(data.balicky) }}
+  </div>
+</section>
+
+<section class="firmy">
+  <div class="firmy-obraz">{{ img('firma.png','Zasedací místnost za zamlženým sklem, v noci', sizes='100vw') }}</div>
+  <div class="obal firmy-in">
+    <h2>Pro firmy a&nbsp;podnikatele</h2>
+    <div>
+      <p>Chráníme nejen jednotlivce, ale také firmy, značky a jejich vedení. Pomáháme udržet dobrou pověst vaší společnosti a předcházet reputačním rizikům.</p>
+      <ul role="list" class="cary-seznam"><li>Ochrana značky a dobrého jména společnosti</li><li>Monitoring médií a internetu</li><li>Řešení krizových situací a PR</li><li>Ochrana statutárních zástupců a zaměstnanců</li><li>Konkurenční monitoring</li></ul>
+      <a class="tl tl-obrys-svetly" href="{{ url('pro-firmy') }}">Řešení pro firmy</a>
+    </div>
+  </div>
+</section>
+
+<section class="krize">
+  <div class="obal krize-in">
+    <h2>Řešíte krizovou situaci? Jednejte rychle.</h2>
+    <div>
+      <p>Negativní informace se šíří rychle, ale my je odstraníme ještě rychleji. Reagujeme do 24 hodin, s individuální strategií a diskrétností na prvním místě.</p>
+      <div class="tlacitka"><a class="tl tl-bile" href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a><a class="tl tl-obrys-svetly" href="{{ url('kontakt') }}">Kontaktujte nás ihned</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="onas">
+  <div class="obal onas-in">
+    <div class="onas-obraz">{{ img('otisk.png','Svítící otisk prstu na skle, jehož pravá půlka je setřená', sizes='(min-width:900px) 44vw, 100vw') }}</div>
+    <div class="onas-text">
+      <h2>Rodinná firma, která chrání vaše jméno</h2>
+      <p class="uvod">Bezstopy.cz je česká rodinná společnost specializující se na ochranu digitální identity, odstranění negativních informací a bezpečnost online prostředí.</p>
+      <dl class="fakta">
+        <div><dt>100+</dt><dd>případů za námi</dd></div>
+        <div><dt>95 %</dt><dd>případů vyřešíme úspěšně</dd></div>
+        <div><dt>14 dnů</dt><dd>do prvních výsledků</dd></div>
+      </dl>
+      <ul role="list" class="zasady">
+        <li><strong>Legální postupy.</strong> Vše řešíme zákonnými metodami s důrazem na ochranu vašich práv.</li>
+        <li><strong>Maximální diskrétnost.</strong> Ochrana soukromí je naší prioritou.</li>
+        <li><strong>Individuální přístup.</strong> Každý případ je jedinečný. Vytváříme řešení na míru vaší situaci.</li>
+      </ul>
+      <a class="odkaz" href="{{ url('o-nas') }}">Více o nás</a>
+    </div>
+  </div>
+</section>
+
+<section class="reference">
+  <div class="obal">
+    <div class="nadpis-radek"><h2>Důvěra klientů, která mluví za nás</h2><a class="odkaz" href="{{ url('reference') }}">Všechny reference</a></div>
+    <div class="ref-tri">{{ m.reference(data.reference[4]) }}{{ m.reference(data.reference[1]) }}{{ m.reference(data.reference[5]) }}</div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="obal faq-in"><h2>Časté dotazy</h2>{{ m.dotazy(data.faq) }}</div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="obal kontakt-in">
+    <div class="kontakt-text">
+      <h2>Nezávazná konzultace zdarma</h2>
+      <p class="uvod">Popište nám, co chcete z internetu dostat pryč. Ozveme se vám s návrhem řešení.</p>
+      <p class="kontakt-velky"><a href="tel:{{ site.kontakt.telefon|replace(' ','') }}">{{ site.kontakt.telefon }}</a><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a></p>
+      <p>Po–Pá 9:00–16:00</p>
+    </div>
+    {% include "_formular.html" %}
+  </div>
+</section>
+{% endblock %}
+{% block skripty %}<script src="{{ asset('js/hero.js') }}" defer></script>{% endblock %}
