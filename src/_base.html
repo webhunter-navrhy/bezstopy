@@ -28,7 +28,7 @@
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="hlavicka">
   <div class="hlavicka-in">
-    <a class="logo" href="{{ base }}"><img src="{{ base }}{{ site.logo }}" alt="Bezstopy.cz – online reputace a ochrana soukromí" width="903" height="288"></a>
+    <a class="logo" href="{{ base }}"><img src="{{ base }}{{ site.logo }}" alt="Compls privacy – online reputace a ochrana soukromí" width="1106" height="288"></a>
     <nav class="menu" id="menu" aria-label="Hlavní menu">
       <ul role="list">
       {% for n in site.nav %}<li><a href="{{ n.href if n.href.startswith(('#','http','tel:','mailto:')) else url(n.href) }}"{% if cesta == n.href ~ '/' %} aria-current="page"{% endif %}>{{ n.text }}</a></li>
@@ -49,7 +49,7 @@
 <footer class="paticka">
   <div class="obal paticka-in">
     <div class="paticka-znacka">
-      <img src="{{ base }}{{ site.logo }}" alt="Bezstopy.cz" width="903" height="288" loading="lazy">
+      <img src="{{ base }}{{ site.logo }}" alt="Compls privacy" width="1106" height="288" loading="lazy">
       <p>Reputační ochrana a digitální bezpečnost</p>
     </div>
     <nav aria-label="Stránky"><ul role="list">
